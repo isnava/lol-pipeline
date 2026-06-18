@@ -49,17 +49,41 @@ Fases:
 5. **Visualización** — Metabase: dashboards conectados a DuckDB
 
 ### `docs/estado_actual.md`
-Documento dinámico. Se actualiza al final de cada sesión. Contiene:
-- Fase actual
-- Qué está hecho (bullets simples)
-- Próximo paso concreto
+Documento dinámico. Se actualiza al final de cada sesión. Formato:
+
+```markdown
+## Estado actual
+
+**Fase:** 2 — Almacenamiento (DuckDB)
+
+**Hecho:**
+- Extracción de 166 campeones desde Data Dragon API
+- CSV con 32 columnas generado en data/campeones.csv
+- Tabla `campeones` cargada en lol.duckdb
+
+**Próximo paso:**
+- Explorar la tabla con DuckDB desde Python (consultas básicas)
+```
 
 ### `CLAUDE.md` (reescrito)
-Solo lo que guía el comportamiento de Claude:
-- Quién es el usuario (perfil técnico para calibrar explicaciones)
-- Stack y estructura de carpetas (contexto mínimo de orientación)
-- Cómo enseñar (reglas de colaboración — sección más importante)
-- Puntero a `docs/estado_actual.md` para el estado actual
+Skeleton exacto de secciones — nada más, nada menos:
+
+```markdown
+## Quién soy
+[perfil técnico: experiencia, stack de origen, nivel actual en stack moderno]
+
+## El proyecto
+[una línea: qué es lol-pipeline y para qué sirve]
+
+## Stack y estructura
+[stack objetivo en orden + árbol de carpetas del repo]
+
+## Estado actual
+Ver `docs/estado_actual.md`
+
+## Cómo enseñarme
+[reglas de colaboración — esta sección es la más importante]
+```
 
 Sin historial de sesiones, sin contexto estratégico personal, sin fechas estimadas.
 
@@ -70,7 +94,9 @@ Un párrafo describiendo el proyecto y el stack. Función: portfolio visible en 
 Añadir: `data/`, `__pycache__/`, `.venv/` (si no están ya).
 
 ### `src/cargar_campeones.py` (fix de path)
-Actualizar referencia `'campeones.csv'` → `'data/campeones.csv'` para que no se rompa al mover el archivo.
+Actualizar referencia `'campeones.csv'` → `'data/campeones.csv'`.
+
+**Supuesto de ejecución:** los scripts en `src/` se ejecutan siempre desde la raíz del proyecto (`python src/cargar_campeones.py`), no desde dentro de `src/`. El path `'data/campeones.csv'` es relativo a la raíz. Si se ejecuta desde `src/`, el path sería `'../data/campeones.csv'` — ese caso no se soporta.
 
 ---
 
